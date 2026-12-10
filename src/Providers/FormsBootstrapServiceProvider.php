@@ -24,7 +24,7 @@ use Seblhaire\Formsbootstrap\Contrats\FormsBootstrapServiceContract;
  * @method Form::bsSubmit(array $data) prints <input type="submit"> cf config('formsbootstrap')
  * @method Form::bsButton(array $data) mandatory ['id', 'label'] prints <input type="button"> cf config('formsbootstrap')
  */
-class FormsBootstrapServiceProvider extends ServiceProvider {
+final class FormsBootstrapServiceProvider extends ServiceProvider {
 
     /**
      * @return void

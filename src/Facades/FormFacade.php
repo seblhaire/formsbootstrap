@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Facade;
  *
  * @author seb
  */
-class FormFacade extends Facade {
+final class FormFacade extends Facade {
     /**
      * Builds a facade
      *

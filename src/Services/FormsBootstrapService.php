@@ -9,7 +9,7 @@ use Seblhaire\Formsbootstrap\Contracts\FormsBootstrapServiceContract;
 /**
  * Helpers for package formsbootstrap
  */
-class FormsBootstrapService implements FormsBootstrapServiceContract {
+final class FormsBootstrapService implements FormsBootstrapServiceContract {
     private static array $onloadjs = [];
 
     use \Seblhaire\Formsbootstrap\Traits\FormsTrait;
