@@ -71,9 +71,9 @@ var SebFormHelper = {
             } else if ($('#' + key).data('sebdaterangepicker') != undefined) {
                 //console.log('date ' + key);
                 if (Array.isArray(value)) {
-                    $('#' + key).data('sebdaterangepicker').setDoubleCalendar(moment(value[0]), moment(value[1]));
+                    $('#' + key).data('sebdaterangepicker').setDoubleCalendar(DateTime.fromSQL(value[0]), DateTime.fromSQL(value[1]));
                 } else {
-                    $('#' + key).data('sebdaterangepicker').setSingleCalendar(moment(value));
+                    $('#' + key).data('sebdaterangepicker').setSingleCalendar(DateTime.fromSQL(value));
                 }
             } else if (
                     $('#' + key).length > 0 && (
