@@ -100,11 +100,11 @@ var SebFormHelper = {
                 if (!Array.isArray(value)) {
                     value = [value];
                 }
-                for (i in value) {
+                for (var i in value) {
                     $('#' + key + ' option[value=' + value[i].toString() + ']').prop('selected', true)
                 }
             } else if ($('input[type=checkbox][name=' + $.escapeSelector(key + '[]') + ']').length > 0) {
-                for (i in value) {
+                for (var i in value) {
                     $('input[type=checkbox][name=' + $.escapeSelector(key + '[]') + '][value=' + value[i].toString() + ']').prop('checked', true);
                 }
             } else if ($('input[type=radio][name=' + $.escapeSelector(key) + ']').length > 0) {
