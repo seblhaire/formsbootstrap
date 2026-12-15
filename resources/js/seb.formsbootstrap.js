@@ -1,5 +1,6 @@
 import $ from 'jquery';
 import './jquery.richtext.js';
+import { DateTime } from "luxon";
 var SebFormHelper = {
     form: null,
     divalert: null,
