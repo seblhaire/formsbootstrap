@@ -14,7 +14,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
 
     use \Seblhaire\Formsbootstrap\Traits\FormsTrait;
     
-    public function bsOpen($data) : string {
+    public function bsOpen(array $data) : string {
         $this->checkMandatory(config('formsbootstrap.mandatory.open'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -107,7 +107,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsHidden($data): string {
+    public function bsHidden(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.hidden'), $data);
         $data = $this->mergeValues(config('formsbootstrap.defaults.hidden'), $data);
         if (!isset($data['name']) || strlen($data['name']) == 0) {
@@ -117,7 +117,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $this->buildInput('hidden', $data['name'], $data['value'], $attributes);
     }
 
-    public function bsText($data): string {
+    public function bsText(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.text'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -150,7 +150,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsNumber($data): string {
+    public function bsNumber(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.number'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -189,7 +189,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsRange($data): string {
+    public function bsRange(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.range'), $data);
         $data = $this->mergeValues(
                 array_merge(config('formsbootstrap.defaults.range'), config('formsbootstrap.classes')),
@@ -265,7 +265,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsTextarea($data): string {
+    public function bsTextarea(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.textarea'), $data);
         $data = $this->mergeValues(
                 array_merge(config('formsbootstrap.defaults.textarea'), config('formsbootstrap.classes')),
@@ -298,7 +298,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsEmail($data = []): string {
+    public function bsEmail(array $data = []): string {
         $data = $this->mergeValues(
                 array_merge(
                         config('formsbootstrap.defaults.email'),
@@ -337,7 +337,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsPassword($data = []) : string{
+    public function bsPassword(array $data = []) : string{
         $data = $this->mergeValues(
                 array_merge(
                         config('formsbootstrap.defaults.password'),
@@ -376,7 +376,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsPasswordWithConfirm($data = []): string {
+    public function bsPasswordWithConfirm(array $data = []): string {
         $data = $this->mergeValues(array_merge(
                         config('formsbootstrap.defaults.password-with-confirm'),
                         config('formsbootstrap.defaults.password_common'),
@@ -542,7 +542,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsSelect($data): string {
+    public function bsSelect(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.select'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -588,7 +588,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsCheckbox($data): string {
+    public function bsCheckbox(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.checkbox'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -654,7 +654,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsRadio($data): string {
+    public function bsRadio(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.radio'), $data);
         $data = $this->mergeValues(
                 array_merge(
@@ -708,7 +708,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsSubmit($data) : string{
+    public function bsSubmit(array $data) : string{
         $data = $this->mergeValues(config('formsbootstrap.defaults.submit'), $data);
         return $this->buildButton(
                         $data['class'],
@@ -718,7 +718,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         );
     }
 
-    public function bsButton($data) : string{
+    public function bsButton(array $data) : string{
         $this->checkMandatory(config('formsbootstrap.mandatory.button'), $data);
         $data = $this->mergeValues(config('formsbootstrap.defaults.button'), $data);
         $output = $this->buildButton(
@@ -732,7 +732,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
         return $output;
     }
 
-    public function bsColorpicker($data): string {
+    public function bsColorpicker(array $data): string {
         $this->checkMandatory(config('formsbootstrap.mandatory.colorpicker'), $data);
         $data = $this->mergeValues(config('formsbootstrap.defaults.colorpicker'), $data);
         if (!isset($data['name']) || strlen($data['name']) == 0) {
@@ -760,7 +760,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                 $this->buildEndDiv($data['input_in_div']);
     }
 
-    public function bsEditor($data) : string{
+    public function bsEditor(array $data) : string{
         $this->checkMandatory(config('formsbootstrap.mandatory.editor'), $data);
         $data = $this->mergeValues(array_merge(config('formsbootstrap.defaults.editor'), config('formsbootstrap.classes')), $data);
         if ($data['required']) {

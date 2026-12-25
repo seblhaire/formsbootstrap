@@ -40,7 +40,7 @@ trait FormsTrait{
         return $output;
     }
 
-    private function buildSelect(string $name, array $values, ?mixed $default, array $attributes) : string{
+    private function buildSelect(string $name, array $values, mixed $default, array $attributes) : string{
         $output = '<select name="' . $name . '"';
         foreach ($attributes as $key => $val) {
             if (is_null($val)) {
