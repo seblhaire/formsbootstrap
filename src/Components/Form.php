@@ -6,8 +6,6 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
-use Seblhaire\Formsbootstrap\Facades\FormFacade;
-
 class Form extends Component
 {
     public string $csrf;

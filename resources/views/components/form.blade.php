@@ -9,5 +9,5 @@
     {{ $slot }}
 </form>
 /*
-{!! FormFacade::defaultForm($varname) !!}
+{!! Seblhaire\Formsbootstrap\Facades\FormFacade::defaultForm($varname) !!}
 */
