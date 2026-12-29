@@ -5,10 +5,9 @@ namespace Seblhaire\Formsbootstrap\Providers;
 use Illuminate\Support\ServiceProvider;
 use Seblhaire\Formsbootstrap\Services\FormsBootstrapService;
 use Seblhaire\Formsbootstrap\Contrats\FormsBootstrapServiceContract;
-
+use Illuminate\Support\Facades\Blade;
 use Seblhaire\Formsbootstrap\Components\Form;
 
-use Illuminate\Support\Facades\Blade;
 
 //use \Collective\Html\FormFacade as Form;
 
@@ -41,7 +40,7 @@ final class FormsBootstrapServiceProvider extends ServiceProvider {
             __DIR__ . '/../../resources/js' => resource_path('js/vendor/seblhaire/formsbootstrap'),
             __DIR__ . '/../../resources/css' => resource_path('css/vendor/seblhaire/formsbootstrap'),
         ]);
-        $this->loadViewsFrom(__DIR__.'/../../resources/views', 'formsbootstrap')
+        $this->loadViewsFrom(__DIR__.'/../../resources/views', 'formsbootstrap');
         Blade::component('formsbs-form', Form::class);
     }
 
