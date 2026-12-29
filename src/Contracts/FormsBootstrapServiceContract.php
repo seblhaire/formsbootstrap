@@ -2,6 +2,7 @@
 namespace Seblhaire\Formsbootstrap\Contracts;
 
 interface FormsBootstrapServiceContract {
+    public function defaultForm(string $varname): string;
     public function bsOpen(array $data) : string;
     public function bsHidden(array $data) : string;
     public function bsText(array $data) : string;

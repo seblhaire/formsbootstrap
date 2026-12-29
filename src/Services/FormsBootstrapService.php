@@ -14,6 +14,55 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
 
     use \Seblhaire\Formsbootstrap\Traits\FormsTrait;
     
+    public function defaultForm(string $varname): string {
+        $data = array_merge(
+                        config('formsbootstrap.parameters.form'),
+                        config('formsbootstrap.classes')
+        );
+        $str = 'var ' . $varname . ' = {validate: ' . ($data['validate'] ? 'true' : 'false') . 
+                    ', checkonleave: ' . ($data['checkonleave'] ? 'true' : 'false')  .
+                    ', check_modified_on_reset: ' .  ($data['check_modified_on_reset'] ? 'true' : 'false') .
+                    ', buildbuttons: ' .  ($data['buildbuttons'] ? 'true' : 'false') .
+                    ', buildresultalert: ' . ($data['buildresultalert'] ? 'true' : 'false') .
+                    ', evalajaxres_callback: null' . 
+                    ', evalajaxres_resultmessage: null' . 
+                    ', filldatacallback: null' . 
+                    ', data_build_function: null' .  
+                    ', remove_validation_function: null' .
+                    ', clearonclick_function: null' . 
+                    ', validate_function: null' . 
+                    ', clear_function: null' . 
+                    ', buttondivclass: "' . $data['buttondivclass'] . '"' .
+                    ', submitbtnclass: "' . $data['submitbtnclass'] . '"' .
+                    ', requiredclass: "' . $data['requiredclass'] . '"' . 
+                    ', requiredcheckclass: "' . $data['requiredcheckclass'] . '"' .
+                    ', selcheckclass: "' . $data['selcheckclass'] . '"' .
+                    ', requiredspecialclass: "' . $data['requiredspecialclass'] . '"' .
+                    ', verifymailclass: "' . $data['verifymailclass'] . '"' .
+                    ', verifypassclass: "' . $data['verifypassclass'] . '"' .
+                    ', verifypassmatchclass: "' . $data['verifypassmatchclass'] . '"' .
+                    ', verifypassold: "' . $data['verifypassold'] . '"' .
+                    ', resettextclass: "' . $data['resettextclass'] . '"' .
+                    ', resetselectclass: "' . $data['resetselectclass'] . '"' . 
+                    ', resetcheckclass: "' . $data['resetcheckclass'] . '"' .
+                    ', resetradioclass: "' . $data['resetradioclass'] . '"' . 
+                    ', resetspecialclass: "' . $data['resetspecialclass'] . '"' .
+                    ', alertsuccessclass: "' . $data['alertsuccessclass'] . '"' . 
+                    ', alerterrorclass: "' . $data['alerterrorclass'] . '"' . 
+                    ', alertcommonclass: "' . $data['alertcommonclass'] . '"' .
+                    ', alertdisplaytimeok: ' . $data['alertdisplaytimeok'] .
+                    ', alertdisplaytimefalse: ' .  $data['alertdisplaytimefalse'] .
+                    ', modified_on_reset_confirm_text: ' . '"' . $this->translateOrPrint($data['modified_on_reset_confirm_text']) . '"' . 
+                    ', resultok: "' . $this->translateOrPrint($data['resultok']) . '"' .
+                    ', resultfalse: "' . $this->translateOrPrint($data['resultfalse']) . '"' .
+                    ', tokenexpired: "' . $this->translateOrPrint($data['tokenexpired']) . '"' .
+                    ', nonauthorized: "' . $this->translateOrPrint($data['nonauthorized']) . '"' . 
+                    ', submitbtnlbl: "' . $this->translateOrPrint($data['submitbtnlbl']) . '"' .
+                    ', additionalbuttons: [],' . 
+                    ', resetvalues: []};';
+        
+    }
+
     public function bsOpen(array $data) : string {
         $this->checkMandatory(config('formsbootstrap.mandatory.open'), $data);
         $data = $this->mergeValues(
@@ -42,15 +91,6 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
             $btns = '[' . $vals . ']';
         } else {
             $btns = '[]';
-        }
-        if (count($data['resetvalues'])) {
-            $vals = '';
-            foreach ($data['resetvalues'] as $key => $val) {
-                $vals .= (strlen($vals) > 0 ? ',{"' : '{"key": "') . $key . '","value":"' . $val . '"}';
-            }
-            $resetvalues = '[' . $vals . ']';
-        } else {
-            $resetvalues = '[]';
         }
         $output = '<form';
         foreach ($values as $key => $value) {

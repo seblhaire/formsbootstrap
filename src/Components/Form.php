@@ -6,6 +6,8 @@ use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 
+use Seblhaire\Formsbootstrap\Facades\FormFacade;
+
 class Form extends Component
 {
     public string $csrf;
@@ -18,6 +20,8 @@ class Form extends Component
         public string $id,
         public string $routename,
         public string $ajaxcallback,
+        public array $additionalElements = [],
+        public string $varname = 'formbs_form_defaults',
         public array $options = [],
         public string $method = 'post', 
     )

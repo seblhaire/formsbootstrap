@@ -5,6 +5,38 @@ if (!defined('PASSWORD_MIN_LENGTH'))
 if (!defined('PASSWORD_MAX_LENGTH'))
     define('PASSWORD_MAX_LENGTH', 80);
 return [
+    'parameters' => [
+        'form' => [
+            'validate' => true,
+            'filldatacallback' => null,
+            'data_build_function' => null,
+            'remove_validation_function' => null,
+            'clearonclick_function' => null,
+            'validate_function' => null,
+            'clear_function' => null,
+            'checkonleave' => true,
+            'check_modified_on_reset' => true,
+            'modified_on_reset_confirm_text' => "#formsbootstrap::messages.modified_on_reset_confirm_text#",
+            'buildbuttons' => true,
+            'buildresultalert' => true,
+            'alertcommonclass' => 'alert',
+            'alertsuccessclass' => 'alert-success',
+            'alerterrorclass' => 'alert-danger',
+            'buttondivclass' => "mb-3 btngroup",
+            'submitbtnclass' => 'btn btn-primary',
+            'additionalbuttons' => [],
+            'submitbtnlbl' => "#formsbootstrap::messages.send#",
+            'alertdisplaytimeok' => 4000,
+            'alertdisplaytimefalse' => 8000,
+            'resultok' => "#formsbootstrap::messages.resultok#",
+            'resultfalse' => "#formsbootstrap::messages.resultfalse#",
+            'tokenexpired' => "#formsbootstrap::messages.tokenexpired#",
+            'nonauthorized' => "#formsbootstrap::messages.nonauthorized#",
+            "evalajaxres_callback" => null,
+            "evalajaxres_resultmessage" => null,
+            'resetvalues' => [],
+        ]
+    ],
     'classes' => [
         'requiredclass' => 'verify',
         'requiredcheckclass' => 'verify-check',
