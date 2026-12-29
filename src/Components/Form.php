@@ -31,6 +31,6 @@ class Form extends Component
      */
     public function render(): View|Closure|string
     {
-        return view('components.form');
+        return view('formsbootstrap::components.form');
     }
 }

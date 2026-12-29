@@ -41,6 +41,7 @@ final class FormsBootstrapServiceProvider extends ServiceProvider {
             __DIR__ . '/../../resources/js' => resource_path('js/vendor/seblhaire/formsbootstrap'),
             __DIR__ . '/../../resources/css' => resource_path('css/vendor/seblhaire/formsbootstrap'),
         ]);
+        $this->loadViewsFrom(__DIR__.'/../../resources/views', 'formsbootstrap')
         Blade::component('formsbs-form', Form::class);
     }
 
