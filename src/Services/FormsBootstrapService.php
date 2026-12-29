@@ -60,7 +60,7 @@ final class FormsBootstrapService implements FormsBootstrapServiceContract {
                     ', submitbtnlbl: "' . $this->translateOrPrint($data['submitbtnlbl']) . '"' .
                     ', additionalbuttons: [],' . 
                     ', resetvalues: []};';
-        
+        return $str;
     }
 
     public function bsOpen(array $data) : string {
